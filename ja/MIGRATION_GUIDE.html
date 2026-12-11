@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>MapServer Migration Guide &#8212; MapServer 8.6.6 documentation</title>
+    <title>MapServer Migration Guide &#8212; MapServer 8.6.7 documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx.css?v=48f05237" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -15,7 +15,7 @@
     
     <script src="_static/jquery.js?v=5d32c60e"></script>
     <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="_static/documentation_options.js?v=ff06ffa7"></script>
+    <script src="_static/documentation_options.js?v=5b7e7bbe"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -139,7 +139,7 @@
           <a href="mapcache/coverage.html" title="Coverage Analyzer"
              accesskey="P">前へ</a> |</li>
         <li class="nav-item nav-item-0"><a href="index.html">Home</a> &#187;</li>
-          <li class="nav-item nav-item-1"><a href="documentation.html" accesskey="U">MapServer 8.6.6 Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="documentation.html" accesskey="U">MapServer 8.6.7 Documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">MapServer Migration Guide</a></li> 
       </ul>
     </div>
@@ -154,7 +154,7 @@
 <span id="migration"></span><h1><a class="toc-backref" href="#table-of-contents" role="doc-backlink">MapServer Migration Guide</a><a class="headerlink" href="#mapserver-migration-guide" title="Link to this heading">¶</a></h1>
 <dl class="field-list simple">
 <dt class="field-odd">Last Updated<span class="colon">:</span></dt>
-<dd class="field-odd"><p>2026-09-06</p>
+<dd class="field-odd"><p>2026-12-01</p>
 </dd>
 </dl>
 <nav class="contents" id="table-of-contents">
@@ -188,6 +188,16 @@ and also check if there are any recently published <a class="reference external"
 <section id="mapserver-8-4-to-8-6-migration">
 <span id="migration-8-6"></span><h2><a class="toc-backref" href="#table-of-contents" role="doc-backlink">MapServer 8.4 to 8.6 Migration</a><a class="headerlink" href="#mapserver-8-4-to-8-6-migration" title="Link to this heading">¶</a></h2>
 <ul>
+<li><p>The 8.6.7 release includes fixes for six vulnerabilities, see the advisories:</p>
+<ol class="arabic simple">
+<li><p>Critical: <a class="reference external" href="https://github.com/MapServer/MapServer/security/advisories/GHSA-5w5w-2385-fggq">SQL injection via PropertyIsLike literal in MSSQL driver</a> advisory</p></li>
+<li><p>High: <a class="reference external" href="https://github.com/MapServer/MapServer/security/advisories/GHSA-qw8v-q578-hwx5">WCS GetCoverage TIME filter SQL injection</a> advisory</p></li>
+<li><p>High: <a class="reference external" href="https://github.com/MapServer/MapServer/security/advisories/GHSA-r94g-g65w-vjxr">MSSQL SQL injection</a> advisory</p></li>
+<li><p>Critical: <a class="reference external" href="https://github.com/MapServer/MapServer/security/advisories/GHSA-4jrx-3wx7-6pm4">SQL injection in OGR, MSSQL 2008, and Oracle Spatial filter via OGC API Features and itemquery</a> advisory</p></li>
+<li><p>High: <a class="reference external" href="https://github.com/MapServer/MapServer/security/advisories/GHSA-rmjj-g3j8-p473">PostGIS itemquery SQL Injection</a> advisory</p></li>
+<li><p>Moderate: <a class="reference external" href="https://github.com/MapServer/MapServer/security/advisories/GHSA-7j2h-58cc-4c74">OGR SQL injection</a> advisory</p></li>
+</ol>
+</li>
 <li><p>The 8.6.6 release includes fixes for six vulnerabilities, see the advisories:</p>
 <ul class="simple">
 <li><p><a class="reference external" href="https://github.com/MapServer/MapServer/security/advisories/GHSA-6jr5-rc9c-p3cj">WCS 2.0 support</a> advisory</p></li>
@@ -647,13 +657,18 @@ directory paths and filenames, such as:</p>
 <section id="mapserver-7-2-to-7-4-migration">
 <h2><a class="toc-backref" href="#table-of-contents" role="doc-backlink">MapServer 7.2 to 7.4 Migration</a><a class="headerlink" href="#mapserver-7-2-to-7-4-migration" title="Link to this heading">¶</a></h2>
 <ul>
-<li><p>PHP 7 MapScript support: users are recommended to switch to MapServer's new <a class="reference internal" href="mapscript/mapscript-api/index.html#swig"><span class="std std-ref">SWIG</span></a> API
+<li><p>PHP 7+ MapScript support: users are recommended to switch to MapServer's new <a class="reference internal" href="mapscript/mapscript-api/index.html#swig"><span class="std std-ref">SWIG API</span></a>
 support of PHP 7+ (reason for recommendation: as we saw with the breaking PHP 7 changes,
 managing PHP through SWIG will be easier on the MapServer maintainers in the long run.)
 Some important SWIG notes:</p>
 <ul>
-<li><p>you will require at least <a class="reference external" href="https://www.swig.org/download.html">SWIG-3.0.11</a>
+<li><p>for MapServer 8.x, you will require at least <a class="reference external" href="https://www.swig.org/download.html">SWIG 4.1.0</a>
+(but SWIG 4.5.1 is recommended).</p>
+<ul class="simple">
+<li><p>if you are using MapServer 7.4 or 7.6, you will require at least <a class="reference external" href="https://www.swig.org/download.html">SWIG 3.0.11</a>
 (but 4.0.0 is recommended).</p></li>
+</ul>
+</li>
 <li><p>if you notice any missing functions that were available in the old native PHP MapScript API,
 first please check the <a class="reference internal" href="mapscript/mapscript-api/index.html#swig"><span class="std std-ref">SWIG API</span></a> reference document for an alternative function to use,
 and if there is nothing similar available then <a class="reference external" href="https://github.com/MapServer/MapServer/issues">file a ticket</a>
@@ -663,6 +678,11 @@ first include the generated <cite>mapscript.php</cite> file containing MapServer
 <div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="x">// required SWIG include (contains MapServer constants for PHP7)</span>
 <span class="x">include("C:/ms4w/apps/phpmapscriptng-swig/include/mapscript.php");</span>
 </pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p>As of the MapServer 8.0.0 release the <cite>mapscript.php</cite> file was removed
+(the constants and functions are embedded in the MapServer executable instead).</p>
 </div>
 </li>
 <li><p>take note of the change in how to declare your new objects:</p>
@@ -1221,7 +1241,7 @@ but MapScript scripts must be modified to use the layer.resultsGetShape()
 method instead of layer.getShape().</p>
 <div class="admonition seealso">
 <p class="admonition-title">参考</p>
-<p><span class="xref std std-ref">rfc52</span></p>
+<p><a class="reference internal" href="development/rfc/ms-rfc-52.html#rfc52"><span class="std std-ref">MS RFC 52: One-pass query processing</span></a></p>
 </div>
 <p>(Note: the new resultsGetShape() method is not yet available for PHP MapScript
 in 5.6.0-beta1)</p>
@@ -1659,14 +1679,14 @@ and RGBA will likely only be supported with AGG</p>
           <a href="mapcache/coverage.html" title="Coverage Analyzer"
              >前へ</a> |</li>
         <li class="nav-item nav-item-0"><a href="index.html">Home</a> &#187;</li>
-          <li class="nav-item nav-item-1"><a href="documentation.html" >MapServer 8.6.6 Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="documentation.html" >MapServer 8.6.7 Documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">MapServer Migration Guide</a></li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">
     &#169; <a href="copyright.html">著作権</a> 2026, Open Source Geospatial Foundation.
-      最終更新: 2026-09-06
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+      最終更新: 2026-12-11
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
     </div>
   </body>
 </html>
